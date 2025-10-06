@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Expenses - [[${category}]]</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<h2>Expenses for Category: <span th:text="${category}"></span></h2>
+
+<table>
+    <thead>
+    <tr>
+        <th>Description</th>
+        <th>Amount</th>
+        <th>Date</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="expense : ${expenses}">
+        <td th:text="${expense.description}">Description</td>
+        <td th:text="${expense.amount}">Amount</td>
+        <td th:text="${expense.date}">Date</td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(expenses)}">
+        <td colspan="3">No expenses found for this category.</td>
+    </tr>
+    </tbody>
+</table>
+
+<p><a th:href="@{/expenses/dashboard}">Back to Dashboard</a></p>
+</body>
+</html>
